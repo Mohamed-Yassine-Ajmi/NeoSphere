@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Studio Archiv — Premium Print</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Mono:wght@300;400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+/* ── RESET & ROOT ─────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink: #0d0c0a;
+  --paper: #f5f2ec;
+  --cream: #ede9e0;
+  --gold: #c9a96e;
+  --gold-light: #e8d5b0;
+  --muted: #7a7468;
+  --border: rgba(13,12,10,0.12);
+  --border-strong: rgba(13,12,10,0.25);
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Montserrat', sans-serif;
+  --font-mono: 'DM Mono', monospace;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-weight: 300;
+  letter-spacing: 0.02em;
+  overflow-x: hidden;
+}
+
+/* ── GRAIN OVERLAY ────────────────────────────────────────── */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+  pointer-events: none;
+  z-index: 1000;
+  opacity: 0.5;
+}
+
+/* ── TYPOGRAPHY ───────────────────────────────────────────── */
+h1, h2, h3, h4 { font-family: var(--font-serif); font-weight: 300; line-height: 1.1; }
+p { line-height: 1.75; }
+a { color: inherit; text-decoration: none; }
+
+.label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ── HEADER / NAV ─────────────────────────────────────────── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.5rem 3rem;
+  background: rgba(245, 242, 236, 0.88);
+  backdrop-filter: blur(12px);
+  border-bottom: 0.5px solid var(--border);
+  z-index: 100;
+}
+
+.nav-logo {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+}
+
+.nav-links {
+  display: flex; gap: 2.5rem;
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--ink); }
+
+.nav-cta {
+  background: var(--ink);
+  color: var(--paper) !important;
+  padding: 0.6rem 1.4rem;
+  border-radius: 0;
+  transition: background 0.2s, color 0.2s !important;
+}
+.nav-cta:hover { background: var(--gold) !important; color: var(--ink) !important; }
+
+/* ── HERO ─────────────────────────────────────────────────── */
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding-top: 80px;
+}
+
+.hero-left {
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 5rem 4rem 5rem 3rem;
+  border-right: 0.5px solid var(--border);
+}
+
+.hero-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.5rem;
+}
+
+.hero-title {
+  font-size: clamp(3.5rem, 6vw, 5.5rem);
+  line-height: 1.0;
+  margin-bottom: 2rem;
+}
+
+.hero-title em {
+  font-style: italic;
+  color: var(--muted);
+}
+
+.hero-body {
+  font-size: 0.95rem;
+  color: var(--muted);
+  max-width: 380px;
+  margin-bottom: 3rem;
+  line-height: 1.85;
+}
+
+.btn-primary {
+  display: inline-block;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 1rem 2.5rem;
+  transition: background 0.25s, color 0.25s;
+  cursor: pointer;
+  border: none;
+}
+.btn-primary:hover { background: var(--gold); color: var(--ink); }
+
+.btn-outline {
+  display: inline-block;
+  border: 0.5px solid var(--border-strong);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 1rem 2.5rem;
+  transition: background 0.2s;
+  cursor: pointer;
+  background: none;
+  margin-left: 1rem;
+}
+.btn-outline:hover { background: var(--cream); }
+
+.hero-right {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--border);
+}
+
+.hero-panel {
+  background: var(--paper);
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.hero-panel-inner {
+  width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  color: var(--muted);
+  padding: 2rem;
+  text-align: center;
+}
+
+/* Decorative placeholder panels */
+.panel-aesthetic { background: #1a1814; }
+.panel-editorial { background: var(--cream); }
+.panel-memory { background: #2a2420; }
+.panel-custom { background: #f0ebe2; }
+
+.panel-label {
+  position: absolute;
+  bottom: 1rem; left: 1rem;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.panel-aesthetic .panel-label,
+.panel-memory .panel-label { color: rgba(255,255,255,0.35); }
+.panel-editorial .panel-label,
+.panel-custom .panel-label { color: var(--muted); }
+
+/* Decorative art inside panels */
+.panel-art {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* ── MARQUEE STRIP ────────────────────────────────────────── */
+.marquee-strip {
+  border-top: 0.5px solid var(--border);
+  border-bottom: 0.5px solid var(--border);
+  padding: 0.9rem 0;
+  overflow: hidden;
+  background: var(--cream);
+}
+
+.marquee-track {
+  display: flex; gap: 4rem;
+  animation: marquee 20s linear infinite;
+  white-space: nowrap;
+}
+
+.marquee-item {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+.marquee-dot {
+  color: var(--gold);
+  margin-right: 4rem;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ── SECTION BASE ─────────────────────────────────────────── */
+section { padding: 6rem 3rem; }
+
+.section-header {
+  display: flex; align-items: baseline; gap: 2rem;
+  margin-bottom: 4rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 0.5px solid var(--border);
+}
+
+.section-number {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--gold);
+  letter-spacing: 0.1em;
+}
+
+.section-title {
+  font-size: clamp(2rem, 3.5vw, 3rem);
+}
+
+/* ── PRODUCTS GRID ────────────────────────────────────────── */
+#products { background: var(--paper); }
+
+.product-filters {
+  display: flex; gap: 1rem;
+  margin-bottom: 3rem;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border: 0.5px solid var(--border-strong);
+  background: none;
+  padding: 0.5rem 1.2rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: var(--muted);
+}
+.filter-btn:hover, .filter-btn.active {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1px;
+  background: var(--border);
+}
+
+.product-card {
+  background: var(--paper);
+  padding: 0;
+  cursor: pointer;
+  transition: background 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+.product-card:hover { background: var(--cream); }
+
+.product-card.selected { background: var(--ink); color: var(--paper); }
+.product-card.selected .product-price,
+.product-card.selected .product-type,
+.product-card.selected .product-desc { color: rgba(255,255,255,0.6); }
+.product-card.selected .product-name { color: var(--paper); }
+
+.product-image-slot {
+  width: 100%; aspect-ratio: 4/3;
+  overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  border-bottom: 0.5px solid var(--border);
+  position: relative;
+}
+
+.product-image-slot img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+.product-card:hover .product-image-slot img { transform: scale(1.04); }
+
+/* Placeholder for cards with no image */
+.product-placeholder {
+  width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.product-body { padding: 1.5rem; }
+
+.product-type {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.5rem;
+}
+
+.product-name {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 400;
+  margin-bottom: 0.5rem;
+  line-height: 1.2;
+}
+
+.product-desc {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-bottom: 1rem;
+  line-height: 1.6;
+}
+
+.product-footer {
+  display: flex; justify-content: space-between; align-items: center;
+}
+
+.product-price {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 300;
+}
+
+.product-badge {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.7rem;
+  border: 0.5px solid var(--border-strong);
+}
+
+.product-card.selected .product-badge { border-color: rgba(255,255,255,0.3); }
+
+.product-unavailable { opacity: 0.45; pointer-events: none; }
+
+/* ── ORDER FORM ───────────────────────────────────────────── */
+#order { background: var(--cream); }
+
+.order-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: start;
+}
+
+.order-selected-display {
+  position: sticky; top: 6rem;
+  border: 0.5px solid var(--border-strong);
+  padding: 2rem;
+  background: var(--paper);
+}
+
+.selected-label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.5rem;
+}
+
+.selected-product-name {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.selected-product-price {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  color: var(--muted);
+  margin-bottom: 2rem;
+}
+
+.selected-features {
+  list-style: none;
+  margin-bottom: 2rem;
+}
+
+.selected-features li {
+  font-size: 0.8rem;
+  color: var(--muted);
+  padding: 0.6rem 0;
+  border-bottom: 0.5px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+}
+
+.selected-features li::before { content: "— "; color: var(--gold); }
+
+/* Form fields */
+.form-group { margin-bottom: 1.8rem; }
+
+.form-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.6rem;
+}
+
+.form-input,
+.form-textarea,
+.form-select {
+  width: 100%;
+  background: var(--paper);
+  border: 0.5px solid var(--border-strong);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 300;
+  padding: 0.85rem 1rem;
+  outline: none;
+  border-radius: 0;
+  transition: border-color 0.2s;
+  appearance: none;
+}
+.form-input:focus,
+.form-textarea:focus,
+.form-select:focus { border-color: var(--ink); }
+.form-input::placeholder { color: var(--muted); opacity: 0.6; }
+
+.form-textarea { resize: vertical; min-height: 100px; }
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+
+.form-hint {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin-top: 0.4rem;
+  line-height: 1.5;
+}
+
+/* Upload zone */
+.upload-zone {
+  border: 0.5px dashed var(--border-strong);
+  padding: 2rem;
+  text-align: center;
+  background: var(--paper);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.upload-zone:hover { background: var(--cream); }
+
+.upload-icon { font-size: 1.5rem; margin-bottom: 0.8rem; opacity: 0.4; }
+
+.upload-text {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.upload-sub {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 0.4rem;
+  opacity: 0.7;
+}
+
+/* Submit */
+.form-submit-area {
+  padding-top: 1rem;
+  border-top: 0.5px solid var(--border);
+}
+
+.form-total {
+  display: flex; justify-content: space-between; align-items: baseline;
+  margin-bottom: 1.5rem;
+}
+
+.form-total-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.form-total-price {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+}
+
+/* ── PROCESS SECTION ──────────────────────────────────────── */
+#process { background: var(--ink); color: var(--paper); }
+#process .section-title { color: var(--paper); }
+#process .section-number { color: var(--gold); }
+#process .section-header { border-color: rgba(255,255,255,0.1); }
+
+.process-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: rgba(255,255,255,0.08);
+  margin-top: 1rem;
+}
+
+.process-step {
+  background: var(--ink);
+  padding: 2.5rem 2rem;
+}
+
+.step-number {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  color: var(--gold);
+  margin-bottom: 1.5rem;
+}
+
+.step-title {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  color: var(--paper);
+  margin-bottom: 0.8rem;
+}
+
+.step-body {
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.5);
+  line-height: 1.75;
+}
+
+/* ── FOOTER ───────────────────────────────────────────────── */
+footer {
+  background: var(--ink);
+  color: rgba(255,255,255,0.4);
+  padding: 3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 0.5px solid rgba(255,255,255,0.08);
+}
+
+.footer-logo {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  color: var(--paper);
+  letter-spacing: 0.06em;
+}
+
+.footer-note {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* ── TOAST / MODAL ────────────────────────────────────────── */
+.toast {
+  position: fixed; bottom: 2rem; right: 2rem;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 1rem 2rem;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  z-index: 999;
+  transform: translateY(100px);
+  opacity: 0;
+  transition: transform 0.35s ease, opacity 0.35s ease;
+}
+.toast.show { transform: translateY(0); opacity: 1; }
+.toast.success { border-left: 3px solid var(--gold); }
+.toast.error { border-left: 3px solid #c0392b; }
+
+/* ── LOADING SPINNER ──────────────────────────────────────── */
+.spinner {
+  display: inline-block;
+  width: 14px; height: 14px;
+  border: 1.5px solid rgba(245,242,236,0.3);
+  border-top-color: var(--paper);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  vertical-align: middle;
+  margin-right: 0.5rem;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── RESPONSIVE ───────────────────────────────────────────── */
+@media (max-width: 900px) {
+  nav { padding: 1.2rem 1.5rem; }
+  .nav-links { display: none; }
+  .hero { grid-template-columns: 1fr; min-height: auto; }
+  .hero-left { padding: 4rem 1.5rem 3rem; border-right: none; }
+  .hero-right { grid-template-columns: 1fr 1fr; height: 50vw; }
+  section { padding: 4rem 1.5rem; }
+  .order-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .order-selected-display { position: static; }
+  .process-steps { grid-template-columns: 1fr 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  footer { flex-direction: column; gap: 1rem; text-align: center; }
+}
+
+/* ── CUSTOM FIELDS (shown conditionally) ──────────────────── */
+.custom-fields { display: none; }
+.custom-fields.visible { display: block; }
+.memory-fields { display: none; }
+.memory-fields.visible { display: block; }
+
+/* ── FADE IN ──────────────────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fadeUp 0.6s ease both; }
+
+/* ── NO PRODUCTS STATE ─────────────────────────────────────── */
+.no-products {
+  grid-column: 1 / -1;
+  background: var(--paper);
+  padding: 4rem 2rem;
+  text-align: center;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Studio Archiv</div>
+  <ul class="nav-links">
+    <li><a href="#products">Collection</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#order" class="nav-cta">Order Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-left fade-up">
+    <div class="hero-eyebrow">Premium Print Studio — Est. 2024</div>
+    <h1 class="hero-title">Memory<br>Made <em>into</em><br>Object.</h1>
+    <p class="hero-body">
+      We transform your digital art, curated aesthetics, and personal memories into high-fidelity physical print pieces. Each order is handled as a luxury edition — printed on professional-grade paper stock, wrapped with care.
+    </p>
+    <div>
+      <a href="#products" class="btn-primary">Browse Collection</a>
+      <a href="#order" class="btn-outline">Place Order</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-panel panel-aesthetic">
+      <svg width="100%" height="100%" viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <rect width="300" height="220" fill="#1a1814"/>
+        <rect x="40" y="30" width="120" height="160" fill="none" stroke="rgba(201,169,110,0.3)" stroke-width="0.5"/>
+        <rect x="50" y="40" width="100" height="140" fill="none" stroke="rgba(201,169,110,0.15)" stroke-width="0.5"/>
+        <circle cx="200" cy="110" r="50" fill="none" stroke="rgba(201,169,110,0.2)" stroke-width="0.5"/>
+        <line x1="0" y1="110" x2="300" y2="110" stroke="rgba(255,255,255,0.05)" stroke-width="0.5"/>
+      </svg>
+      <span class="panel-label">Aesthetic Packs</span>
+    </div>
+    <div class="hero-panel panel-editorial">
+      <svg width="100%" height="100%" viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <rect width="300" height="220" fill="#ede9e0"/>
+        <rect x="20" y="20" width="260" height="0.5" fill="#0d0c0a" opacity="0.15"/>
+        <rect x="20" y="50" width="140" height="0.5" fill="#0d0c0a" opacity="0.1"/>
+        <rect x="20" y="65" width="180" height="0.5" fill="#0d0c0a" opacity="0.1"/>
+        <rect x="20" y="80" width="100" height="0.5" fill="#0d0c0a" opacity="0.1"/>
+        <rect x="180" y="40" width="100" height="140" fill="#0d0c0a" opacity="0.06"/>
+        <rect x="20" y="200" width="260" height="0.5" fill="#0d0c0a" opacity="0.15"/>
+      </svg>
+      <span class="panel-label">Editorial Layout</span>
+    </div>
+    <div class="hero-panel panel-memory">
+      <svg width="100%" height="100%" viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <rect width="300" height="220" fill="#2a2420"/>
+        <rect x="60" y="40" width="180" height="140" rx="1" fill="none" stroke="rgba(201,169,110,0.25)" stroke-width="0.5"/>
+        <circle cx="150" cy="110" r="35" fill="rgba(201,169,110,0.06)" stroke="rgba(201,169,110,0.2)" stroke-width="0.5"/>
+        <circle cx="150" cy="110" r="20" fill="rgba(201,169,110,0.08)"/>
+        <line x1="115" y1="75" x2="185" y2="145" stroke="rgba(201,169,110,0.1)" stroke-width="0.5"/>
+        <line x1="185" y1="75" x2="115" y2="145" stroke="rgba(201,169,110,0.1)" stroke-width="0.5"/>
+      </svg>
+      <span class="panel-label">Memory Archiving</span>
+    </div>
+    <div class="hero-panel panel-custom">
+      <svg width="100%" height="100%" viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <rect width="300" height="220" fill="#f0ebe2"/>
+        <rect x="30" y="30" width="240" height="160" fill="none" stroke="#0d0c0a" stroke-width="0.5" opacity="0.12"/>
+        <rect x="55" y="55" width="80" height="110" fill="#0d0c0a" opacity="0.05"/>
+        <rect x="155" y="55" width="90" height="50" fill="#0d0c0a" opacity="0.05"/>
+        <rect x="155" y="120" width="90" height="45" fill="#c9a96e" opacity="0.15"/>
+        <text x="150" y="185" font-family="Georgia, serif" font-size="9" fill="#0d0c0a" opacity="0.3" text-anchor="middle">custom sizing</text>
+      </svg>
+      <span class="panel-label">Custom Orders</span>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-track" id="marqueeTrack">
+    <span class="marquee-item">Curated Packs</span>
+    <span class="marquee-item marquee-dot">✦</span>
+    <span class="marquee-item">Memory Restoration</span>
+    <span class="marquee-item marquee-dot">✦</span>
+    <span class="marquee-item">Custom Text Prints</span>
+    <span class="marquee-item marquee-dot">✦</span>
+    <span class="marquee-item">Premium Paper Stock</span>
+    <span class="marquee-item marquee-dot">✦</span>
+    <span class="marquee-item">Luxury Unboxing</span>
+    <span class="marquee-item marquee-dot">✦</span>
+    <span class="marquee-item">High-Fidelity Archive</span>
+    <span class="marquee-item marquee-dot">✦</span>
+    <span class="marquee-item">Curated Packs</span>
+    <span class="marquee-item marquee-dot">✦</span>
+    <span class="marquee-item">Memory Restoration</span>
+    <span class="marquee-item marquee-dot">✦</span>
+    <span class="marquee-item">Custom Text Prints</span>
+    <span class="marquee-item marquee-dot">✦</span>
+    <span class="marquee-item">Premium Paper Stock</span>
+    <span class="marquee-item marquee-dot">✦</span>
+    <span class="marquee-item">Luxury Unboxing</span>
+    <span class="marquee-item marquee-dot">✦</span>
+    <span class="marquee-item">High-Fidelity Archive</span>
+    <span class="marquee-item marquee-dot">✦</span>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="section-header">
+    <span class="section-number">01</span>
+    <h2 class="section-title">The Collection</h2>
+  </div>
+
+  <div class="product-filters" id="filterBar">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="Pack">Curated Packs</button>
+    <button class="filter-btn" data-filter="Custom">Custom</button>
+    <button class="filter-btn" data-filter="Memory">Memory</button>
+  </div>
+
+  <div class="products-grid" id="productsGrid">
+    <div class="no-products">Loading collection…</div>
+  </div>
+</section>
+
+<!-- ORDER FORM -->
+<section id="order">
+  <div class="section-header">
+    <span class="section-number">02</span>
+    <h2 class="section-title">Place Your Order</h2>
+  </div>
+
+  <div class="order-grid">
+    <!-- Selected product summary -->
+    <div class="order-selected-display">
+      <div class="selected-label">Selected Piece</div>
+      <div id="selectedProductName" class="selected-product-name">No item selected</div>
+      <div id="selectedProductPrice" class="selected-product-price">Browse the collection above ↑</div>
+      <ul class="selected-features" id="selectedFeatures">
+        <li>Premium paper stock</li>
+        <li>Archival-grade inks</li>
+        <li>Luxury gift packaging</li>
+        <li>Quality inspection</li>
+      </ul>
+      <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:0.12em;color:var(--muted);line-height:1.75;">
+        Orders are processed within 48–72h.<br>
+        We'll confirm details via WhatsApp before printing.
+      </div>
+    </div>
+
+    <!-- The Form -->
+    <div>
+      <div class="form-group">
+        <label class="form-label">Full Name *</label>
+        <input class="form-input" type="text" id="fieldName" placeholder="Your name" required />
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Phone / WhatsApp *</label>
+          <input class="form-input" type="tel" id="fieldPhone" placeholder="+216 ..." required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input class="form-input" type="email" id="fieldEmail" placeholder="Optional" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Product *</label>
+        <select class="form-select" id="fieldProduct" required>
+          <option value="">— Select a product —</option>
+        </select>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Quantity</label>
+          <input class="form-input" type="number" id="fieldQuantity" min="1" max="20" value="1" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Order Total</label>
+          <input class="form-input" type="text" id="fieldTotal" readonly placeholder="—" style="cursor:default;opacity:0.7;" />
+        </div>
+      </div>
+
+      <!-- Custom text fields (shown for Custom type) -->
+      <div class="custom-fields" id="customFields">
+        <div class="form-group">
+          <label class="form-label">Custom Text / Name / Date</label>
+          <input class="form-input" type="text" id="fieldCustomText" placeholder="e.g. Sarah & James — 12.06.2024" />
+          <p class="form-hint">Specify exactly how you want the text to appear on the print.</p>
+        </div>
+      </div>
+
+      <!-- Memory restoration fields -->
+      <div class="memory-fields" id="memoryFields">
+        <div class="form-group">
+          <label class="form-label">Upload Link *</label>
+          <input class="form-input" type="url" id="fieldUploadLink" placeholder="https://drive.google.com/..." />
+          <p class="form-hint">
+            Upload your photo to Google Drive → right-click → Share → "Anyone with link" → paste link here.
+            Send the <strong>highest resolution</strong> original file (uncompressed). No screenshots.
+          </p>
+        </div>
+        <div class="upload-zone" onclick="document.getElementById('fieldUploadLink').focus()">
+          <div class="upload-icon">↑</div>
+          <div class="upload-text">Paste your Google Drive link above</div>
+          <div class="upload-sub">Accepts JPEG, PNG, TIFF, RAW — original quality only</div>
+        </div>
+      </div>
+
+      <div class="form-group" style="margin-top:1.2rem;">
+        <label class="form-label">Notes / Special Requests</label>
+        <textarea class="form-textarea" id="fieldNotes" placeholder="Size preferences, framing, color tone, occasion…"></textarea>
+      </div>
+
+      <div class="form-submit-area">
+        <div class="form-total">
+          <span class="form-total-label">Order Total</span>
+          <span class="form-total-price" id="totalDisplay">—</span>
+        </div>
+        <button class="btn-primary" id="submitBtn" onclick="submitOrder()" style="width:100%;justify-content:center;display:flex;align-items:center;gap:0.5rem;">
+          Submit Order
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="section-header">
+    <span class="section-number">03</span>
+    <h2 class="section-title">How It Works</h2>
+  </div>
+  <div class="process-steps">
+    <div class="process-step">
+      <div class="step-number">Step 01</div>
+      <h3 class="step-title">Browse & Select</h3>
+      <p class="step-body">Browse the curated collection. Choose a ready-made aesthetic pack or select a custom or memory service for a personalised commission.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-number">Step 02</div>
+      <h3 class="step-title">Submit Details</h3>
+      <p class="step-body">Fill in your order form. For memory prints, upload your original high-resolution file via Google Drive. For custom orders, specify your text.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-number">Step 03</div>
+      <h3 class="step-title">We Confirm</h3>
+      <p class="step-body">We review your submission and reach out via WhatsApp within 24h to confirm details, discuss sizing, and arrange payment.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-number">Step 04</div>
+      <h3 class="step-title">Print & Deliver</h3>
+      <p class="step-body">Your piece is printed on professional archival stock, wrapped in luxury packaging, and delivered with care — ready to hang or gift.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Studio Archiv</div>
+  <div class="footer-note">Premium Print Studio — All rights reserved</div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ───────────────────────────────────────────
+//  CONFIGURATION — replace with your values
+// ───────────────────────────────────────────
+const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzGutEFBO1ij-BpnggPXXHFlr2Hl7xCK-hDAYUf_PvICiZa9bu2eguUlBw12L1LmEVLaw/exec"; // paste your Apps Script Web App URL
+const CURRENCY = "DT"; // change to your currency symbol
+
+// ───────────────────────────────────────────
+//  STATE
+// ───────────────────────────────────────────
+let products = [];
+let selectedProduct = null;
+let currentFilter = "all";
+
+// ───────────────────────────────────────────
+//  INIT — load products on page load
+// ───────────────────────────────────────────
+async function init() {
+  await loadProducts();
+  setupFilters();
+  setupQuantityWatcher();
+  setupProductSelectWatcher();
+}
+
+// ───────────────────────────────────────────
+//  LOAD PRODUCTS from Google Sheets
+// ───────────────────────────────────────────
+async function loadProducts() {
+  // If no Web App URL is set yet, use demo data
+  if (WEB_APP_URL === "YOUR_WEB_APP_URL_HERE") {
+    products = getDemoProducts();
+    renderProducts(products);
+    populateSelect(products);
+    return;
+  }
+
+  try {
+    const res = await fetch(`${WEB_APP_URL}?action=getProducts`);
+    const data = await res.json();
+    if (data.success) {
+      products = data.products;
+      renderProducts(products);
+      populateSelect(products);
+    } else {
+      throw new Error(data.error || "Failed to load");
+    }
+  } catch (err) {
+    console.warn("Could not load from server, using demo data:", err);
+    products = getDemoProducts();
+    renderProducts(products);
+    populateSelect(products);
+  }
+}
+
+// ───────────────────────────────────────────
+//  DEMO DATA (shown before backend is ready)
+// ───────────────────────────────────────────
+function getDemoProducts() {
+  return [
+    { id: "PST-001", name: "Moody Bedroom Aesthetic", type: "Pack", category: "Aesthetic", description: "Set of 6 curated A4 posters for the modern bedroom.", sellingPrice: 45, qty: 50, available: true },
+    { id: "PST-002", name: "Editorial Grid Layout", type: "Pack", category: "Editorial", description: "4 editorial-style prints inspired by magazine layouts.", sellingPrice: 35, qty: 30, available: true },
+    { id: "PST-003", name: "Dark Botanical Series", type: "Pack", category: "Aesthetic", description: "5 moody botanical illustrations on premium matte.", sellingPrice: 50, qty: 20, available: true },
+    { id: "CST-001", name: "Custom Text Poster", type: "Custom", category: "Custom", description: "Your name, quote, or date — styled and printed to order.", sellingPrice: 55, qty: 999, available: true },
+    { id: "CST-002", name: "Personalised Size Print", type: "Custom", category: "Custom", description: "Any design from our catalog in your exact dimensions.", sellingPrice: 65, qty: 999, available: true },
+    { id: "MEM-001", name: "Memory Restoration Print", type: "Memory", category: "Memory", description: "Upload a personal photo — we restore and print at studio quality.", sellingPrice: 75, qty: 999, available: true },
+    { id: "MEM-002", name: "Family Archive Set", type: "Memory", category: "Memory", description: "3 restored family photographs printed on archival stock.", sellingPrice: 120, qty: 999, available: true },
+  ];
+}
+
+// ───────────────────────────────────────────
+//  RENDER PRODUCT CARDS
+// ───────────────────────────────────────────
+function renderProducts(list) {
+  const grid = document.getElementById("productsGrid");
+  const filtered = currentFilter === "all" ? list : list.filter(p => p.type === currentFilter);
+
+  if (!filtered.length) {
+    grid.innerHTML = '<div class="no-products">No products in this category yet.</div>';
+    return;
+  }
+
+  grid.innerHTML = filtered.map(p => {
+    const bgMap = { Pack: "#1e1c18", Custom: "#f0ebe2", Memory: "#2a2420" };
+    const bg = bgMap[p.type] || "#f0ebe2";
+    const fgDark = p.type === "Custom";
+
+    const placeholder = `
+      <div class="product-placeholder" style="background:${bg};">
+        <svg width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="10" width="40" height="40" stroke="${fgDark ? 'rgba(13,12,10,0.15)' : 'rgba(201,169,110,0.3)'}" stroke-width="0.5"/>
+          <rect x="18" y="18" width="24" height="24" stroke="${fgDark ? 'rgba(13,12,10,0.1)' : 'rgba(201,169,110,0.15)'}" stroke-width="0.5"/>
+        </svg>
+      </div>`;
+
+    const imgSlot = p.imageUrl
+      ? `<img src="${p.imageUrl}" alt="${p.name}" loading="lazy" />`
+      : placeholder;
+
+    const unavailableCls = p.available ? "" : "product-unavailable";
+
+    return `
+      <div class="product-card ${unavailableCls}" data-id="${p.id}" onclick="selectProduct('${p.id}')">
+        <div class="product-image-slot">${imgSlot}</div>
+        <div class="product-body">
+          <div class="product-type">${p.type} — ${p.category}</div>
+          <div class="product-name">${p.name}</div>
+          <div class="product-desc">${p.description}</div>
+          <div class="product-footer">
+            <div class="product-price">${CURRENCY} ${p.sellingPrice}</div>
+            <div class="product-badge">${p.available ? (p.qty < 999 ? `${p.qty} left` : 'Made to order') : 'Sold out'}</div>
+          </div>
+        </div>
+      </div>`;
+  }).join("");
+}
+
+// ───────────────────────────────────────────
+//  POPULATE SELECT DROPDOWN
+// ───────────────────────────────────────────
+function populateSelect(list) {
+  const select = document.getElementById("fieldProduct");
+  select.innerHTML = '<option value="">— Select a product —</option>';
+  list.filter(p => p.available).forEach(p => {
+    const opt = document.createElement("option");
+    opt.value = p.id;
+    opt.textContent = `${p.name} — ${CURRENCY} ${p.sellingPrice}`;
+    opt.dataset.price = p.sellingPrice;
+    opt.dataset.type = p.type;
+    select.appendChild(opt);
+  });
+}
+
+// ───────────────────────────────────────────
+//  SELECT PRODUCT (from card click)
+// ───────────────────────────────────────────
+function selectProduct(id) {
+  const product = products.find(p => p.id === id);
+  if (!product) return;
+
+  selectedProduct = product;
+
+  // Update card UI
+  document.querySelectorAll(".product-card").forEach(card => {
+    card.classList.toggle("selected", card.dataset.id === id);
+  });
+
+  // Update sidebar
+  document.getElementById("selectedProductName").textContent = product.name;
+  document.getElementById("selectedProductPrice").textContent = `${CURRENCY} ${product.sellingPrice} — ${product.type}`;
+
+  // Sync dropdown
+  document.getElementById("fieldProduct").value = id;
+
+  // Show/hide conditional fields
+  toggleConditionalFields(product.type);
+
+  // Scroll to form
+  document.getElementById("order").scrollIntoView({ behavior: "smooth", block: "start" });
+
+  updateTotal();
+}
+
+// ───────────────────────────────────────────
+//  CONDITIONAL FIELDS
+// ───────────────────────────────────────────
+function toggleConditionalFields(type) {
+  document.getElementById("customFields").classList.toggle("visible", type === "Custom");
+  document.getElementById("memoryFields").classList.toggle("visible", type === "Memory");
+}
+
+// ───────────────────────────────────────────
+//  WATCH SELECT DROPDOWN
+// ───────────────────────────────────────────
+function setupProductSelectWatcher() {
+  document.getElementById("fieldProduct").addEventListener("change", function () {
+    const id = this.value;
+    if (!id) {
+      selectedProduct = null;
+      toggleConditionalFields("");
+      updateTotal();
+      return;
+    }
+    const product = products.find(p => p.id === id);
+    if (product) {
+      selectedProduct = product;
+      document.getElementById("selectedProductName").textContent = product.name;
+      document.getElementById("selectedProductPrice").textContent = `${CURRENCY} ${product.sellingPrice} — ${product.type}`;
+      toggleConditionalFields(product.type);
+      document.querySelectorAll(".product-card").forEach(c =>
+        c.classList.toggle("selected", c.dataset.id === id));
+      updateTotal();
+    }
+  });
+}
+
+// ───────────────────────────────────────────
+//  UPDATE TOTAL
+// ───────────────────────────────────────────
+function setupQuantityWatcher() {
+  document.getElementById("fieldQuantity").addEventListener("input", updateTotal);
+}
+
+function updateTotal() {
+  if (!selectedProduct) {
+    document.getElementById("totalDisplay").textContent = "—";
+    document.getElementById("fieldTotal").value = "";
+    return;
+  }
+  const qty = parseInt(document.getElementById("fieldQuantity").value) || 1;
+  const total = selectedProduct.sellingPrice * qty;
+  document.getElementById("totalDisplay").textContent = `${CURRENCY} ${total}`;
+  document.getElementById("fieldTotal").value = `${CURRENCY} ${total}`;
+}
+
+// ───────────────────────────────────────────
+//  FILTERS
+// ───────────────────────────────────────────
+function setupFilters() {
+  document.querySelectorAll(".filter-btn").forEach(btn => {
+    btn.addEventListener("click", function () {
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      this.classList.add("active");
+      currentFilter = this.dataset.filter;
+      renderProducts(products);
+    });
+  });
+}
+
+// ───────────────────────────────────────────
+//  SUBMIT ORDER
+// ───────────────────────────────────────────
+async function submitOrder() {
+  const name = document.getElementById("fieldName").value.trim();
+  const phone = document.getElementById("fieldPhone").value.trim();
+  const productId = document.getElementById("fieldProduct").value;
+  const quantity = parseInt(document.getElementById("fieldQuantity").value) || 1;
+
+  if (!name || !phone || !productId) {
+    showToast("Please fill in your name, phone, and product selection.", "error");
+    return;
+  }
+
+  if (selectedProduct?.type === "Memory") {
+    const link = document.getElementById("fieldUploadLink").value.trim();
+    if (!link) {
+      showToast("Please provide your Google Drive upload link.", "error");
+      return;
+    }
+  }
+
+  const product = products.find(p => p.id === productId);
+  const btn = document.getElementById("submitBtn");
+  btn.innerHTML = '<span class="spinner"></span> Processing…';
+  btn.disabled = true;
+
+  const payload = {
+    action: "submitOrder",
+    customerName: name,
+    customerPhone: phone,
+    customerEmail: document.getElementById("fieldEmail").value.trim(),
+    productId: productId,
+    productName: product?.name || productId,
+    orderType: product?.type || "Standard",
+    quantity: quantity,
+    customText: document.getElementById("fieldCustomText").value.trim(),
+    uploadLink: document.getElementById("fieldUploadLink").value.trim(),
+    notes: document.getElementById("fieldNotes").value.trim(),
+  };
+
+  // If no backend URL yet, simulate success
+  if (WEB_APP_URL === "YOUR_WEB_APP_URL_HERE") {
+    await new Promise(r => setTimeout(r, 1500));
+    showToast("✦ Demo mode — order not submitted. Connect your Apps Script URL to go live.", "error");
+    btn.innerHTML = "Submit Order";
+    btn.disabled = false;
+    return;
+  }
+
+  try {
+    const res = await fetch(WEB_APP_URL, {
+      method: "POST",
+      redirect: "follow",
+      body: JSON.stringify(payload),
+    });
+    const data = await res.json();
+
+    if (data.success) {
+      showToast(`Order ${data.orderId} submitted. We'll contact you shortly.`, "success");
+      resetForm();
+    } else {
+      throw new Error(data.error || "Unknown error");
+    }
+  } catch (err) {
+    showToast("Something went wrong. Please try again or contact us directly.", "error");
+    console.error(err);
+  } finally {
+    btn.innerHTML = "Submit Order";
+    btn.disabled = false;
+  }
+}
+
+// ───────────────────────────────────────────
+//  RESET FORM
+// ───────────────────────────────────────────
+function resetForm() {
+  ["fieldName","fieldPhone","fieldEmail","fieldCustomText","fieldUploadLink","fieldNotes"].forEach(id => {
+    document.getElementById(id).value = "";
+  });
+  document.getElementById("fieldProduct").value = "";
+  document.getElementById("fieldQuantity").value = "1";
+  document.getElementById("customFields").classList.remove("visible");
+  document.getElementById("memoryFields").classList.remove("visible");
+  document.getElementById("selectedProductName").textContent = "No item selected";
+  document.getElementById("selectedProductPrice").textContent = "Browse the collection above ↑";
+  document.getElementById("totalDisplay").textContent = "—";
+  document.getElementById("fieldTotal").value = "";
+  document.querySelectorAll(".product-card").forEach(c => c.classList.remove("selected"));
+  selectedProduct = null;
+}
+
+// ───────────────────────────────────────────
+//  TOAST NOTIFICATION
+// ───────────────────────────────────────────
+function showToast(msg, type = "success") {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.className = `toast ${type} show`;
+  setTimeout(() => t.classList.remove("show"), 5000);
+}
+
+// Start
+init();
+</script>
+</body>
+</html>
