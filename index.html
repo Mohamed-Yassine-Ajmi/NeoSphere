@@ -962,7 +962,7 @@ footer {
 // ───────────────────────────────────────────
 //  CONFIGURATION — replace with your values
 // ───────────────────────────────────────────
-const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzGutEFBO1ij-BpnggPXXHFlr2Hl7xCK-hDAYUf_PvICiZa9bu2eguUlBw12L1LmEVLaw/exec"; // paste your Apps Script Web App URL
+const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwn1UA4QKXthWyUeficZRTGo9BXAQnLLw5Rqjd3K2D0eZXT_kAekZbzpYaIFysb9BmgAA/exec"; // paste your Apps Script Web App URL
 const CURRENCY = "DT"; // change to your currency symbol
 
 // ───────────────────────────────────────────
@@ -987,7 +987,7 @@ async function init() {
 // ───────────────────────────────────────────
 async function loadProducts() {
   // If no Web App URL is set yet, use demo data
-  if (WEB_APP_URL === "YOUR_WEB_APP_URL_HERE") {
+  if (WEB_APP_URL === "https://script.google.com/macros/s/AKfycbzGutEFBO1ij-BpnggPXXHFlr2Hl7xCK-hDAYUf_PvICiZa9bu2eguUlBw12L1LmEVLaw/exec") {
     products = getDemoProducts();
     renderProducts(products);
     populateSelect(products);
@@ -1228,7 +1228,7 @@ async function submitOrder() {
   };
 
   // If no backend URL yet, simulate success
-  if (WEB_APP_URL === "YOUR_WEB_APP_URL_HERE") {
+  if (WEB_APP_URL === "https://script.google.com/macros/s/AKfycbzGutEFBO1ij-BpnggPXXHFlr2Hl7xCK-hDAYUf_PvICiZa9bu2eguUlBw12L1LmEVLaw/exec") {
     await new Promise(r => setTimeout(r, 1500));
     showToast("✦ Demo mode — order not submitted. Connect your Apps Script URL to go live.", "error");
     btn.innerHTML = "Submit Order";
